@@ -12,6 +12,7 @@ A free, local-first commit workbench and AI agent skill — no signup, no API ke
 [![License: MIT](https://img.shields.io/badge/license-MIT-f06b43.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-5db896.svg)](./CONTRIBUTING.md)
 [![Issues](https://img.shields.io/github/issues/a7med-Talaat/etch?color=f5b841)](https://github.com/a7med-Talaat/etch/issues)
+<a href="https://trustopensourcealternative.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trustopensourcealternative.com/badge/gh/a7med-Talaat/etch-dark.svg"><img alt="etch Trust Audited Open Source" src="https://trustopensourcealternative.com/badge/gh/a7med-Talaat/etch.svg" width="292" height="66"></picture></a>
 
 **[Live Site](https://etchdesk.vercel.app/)** · [What is etch?](#what-is-etch) · [What it makes](#what-it-makes) · [How to use it](#how-to-use-it) · [Contributing](#contributing)
 
