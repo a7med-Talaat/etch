@@ -5,7 +5,7 @@ Thanks for helping make **etch** better!
 ## Development Setup
 
 ```bash
-git clone https://github.com/<your-username>/etch.git
+git clone https://github.com/a7med-Talaat/etch.git
 cd etch
 npm install
 npm run dev
