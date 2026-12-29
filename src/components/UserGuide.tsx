@@ -254,7 +254,7 @@ function GuideBooklet({ compact = false }: { compact?: boolean }) {
       <div className={`grid grid-cols-1 ${compact ? "md:grid-cols-12" : "lg:grid-cols-12"}`}>
         {/* Left Index / Chapter List */}
         <aside
-          className={`${compact ? "md:col-span-4" : "lg:col-span-4"} border-b ${
+          className={`${compact ? "md:col-span-4" : "lg:col-span-4"} min-w-0 border-b ${
             compact ? "md:border-b-0 md:border-r" : "lg:border-b-0 lg:border-r"
           } p-3 sm:p-4 flex flex-col gap-1.5`}
           style={{ borderColor: "var(--border)", background: "var(--bg-recessed)" }}
@@ -266,7 +266,7 @@ function GuideBooklet({ compact = false }: { compact?: boolean }) {
             Contents ({GUIDE_ITEMS.length})
           </div>
 
-          <div className="flex flex-row overflow-x-auto lg:flex-col md:flex-col gap-1.5 pb-1 lg:pb-0 md:pb-0">
+          <div className="flex flex-row overflow-x-auto no-scrollbar lg:flex-col md:flex-col gap-1.5 pb-1 lg:pb-0 md:pb-0">
             {GUIDE_ITEMS.map((entry, idx) => {
               const EntryIcon = entry.icon;
               const active = idx === activeIndex;
@@ -339,7 +339,7 @@ function GuideBooklet({ compact = false }: { compact?: boolean }) {
 
         {/* Right Reading Sheet */}
         <div
-          className={`${compact ? "md:col-span-8" : "lg:col-span-8"} p-5 sm:p-7 flex flex-col justify-between gap-6`}
+          className={`${compact ? "md:col-span-8" : "lg:col-span-8"} min-w-0 p-4 sm:p-7 flex flex-col justify-between gap-6`}
         >
           <div className="space-y-5">
             {/* Header */}
@@ -452,7 +452,7 @@ function GuideBooklet({ compact = false }: { compact?: boolean }) {
                 </button>
               </div>
               <pre
-                className="px-4 py-3 font-mono text-xs leading-relaxed overflow-x-auto whitespace-pre-wrap"
+                className="px-4 py-3 font-mono text-xs leading-relaxed overflow-x-auto whitespace-pre-wrap break-words"
                 style={{ color: "var(--fg)" }}
               >
                 <code>{resolvedExample}</code>

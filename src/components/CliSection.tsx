@@ -85,7 +85,7 @@ curl "${origin}/api/lint?msg=feat(auth):%20add%20login&max=72"`,
       style={{ borderColor: "var(--border)" }}
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        <div className="lg:col-span-4 space-y-4">
+        <div className="lg:col-span-4 min-w-0 space-y-4">
           <div className="font-mono text-[11px] uppercase tracking-[0.18em]" style={{ color: "var(--teal)" }}>
             LLM Agent Skill
           </div>
@@ -128,7 +128,7 @@ curl "${origin}/api/lint?msg=feat(auth):%20add%20login&max=72"`,
         </div>
 
         <div
-          className="lg:col-span-8 rounded-2xl border overflow-hidden"
+          className="lg:col-span-8 min-w-0 rounded-2xl border overflow-hidden"
           style={{
             borderColor: "var(--border-strong)",
             background: "var(--surface)",
@@ -139,7 +139,7 @@ curl "${origin}/api/lint?msg=feat(auth):%20add%20login&max=72"`,
             className="flex flex-wrap items-center justify-between border-b"
             style={{ borderColor: "var(--border)", background: "var(--bg-recessed)" }}
           >
-            <div className="flex items-center overflow-x-auto">
+            <div className="flex items-center overflow-x-auto no-scrollbar">
               {snippets.map((s) => {
                 const active = s.id === activeId;
                 return (

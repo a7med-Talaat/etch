@@ -375,7 +375,7 @@ export function EtchApp() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-5">
               <h1
-                className="font-display font-extrabold text-[40px] sm:text-5xl lg:text-[62px] tracking-[-0.03em] leading-[1.03]"
+                className="font-display font-extrabold text-[34px] sm:text-5xl lg:text-[62px] tracking-[-0.03em] leading-[1.06]"
                 style={{ color: "var(--fg)" }}
               >
                 Turn messy diffs into{" "}
@@ -404,10 +404,10 @@ export function EtchApp() {
                 Pull up to the desk, paste your raw changes, and walk away with crisp Conventional Commits, PR checklists, and release changelogs — no API key required.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <a
                   href="#workbench"
-                  className="btn-stamp px-6 py-3 rounded-xl font-display font-bold text-sm inline-flex items-center gap-2"
+                  className="btn-stamp px-6 py-3 rounded-xl font-display font-bold text-sm inline-flex items-center justify-center gap-2"
                 >
                   Start Writing
                   <ArrowDown className="w-4 h-4" />
@@ -415,7 +415,7 @@ export function EtchApp() {
                 <button
                   type="button"
                   onClick={() => loadSample(EXAMPLE_PRESETS[3])}
-                  className="px-5 py-3 rounded-xl text-sm font-semibold border cursor-pointer transition-transform hover:-translate-y-0.5"
+                  className="px-5 py-3 rounded-xl text-sm font-semibold border cursor-pointer transition-transform hover:-translate-y-0.5 text-center"
                   style={{
                     borderColor: "var(--border-strong)",
                     background: "var(--surface)",
@@ -756,17 +756,17 @@ export function EtchApp() {
       <UserGuideModal open={guideOpen} onClose={() => setGuideOpen(false)} />
 
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 flex justify-center sm:justify-end pointer-events-none">
           <div
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-xl"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-xl max-w-full"
             style={{
               borderColor: "var(--accent)",
               background: "var(--surface)",
               color: "var(--fg)",
             }}
           >
-            <Check className="w-3.5 h-3.5" style={{ color: "var(--good)" }} />
-            <span>{toast}</span>
+            <Check className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--good)" }} />
+            <span className="truncate">{toast}</span>
           </div>
         </div>
       )}

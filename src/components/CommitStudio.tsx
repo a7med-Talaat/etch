@@ -392,9 +392,9 @@ export function CommitStudio({
   return (
     <div className="relative">
       {/* Top Folder Tabs + Quiet Desk Status */}
-      <div className="flex flex-wrap items-end justify-between gap-2 px-1 sm:px-3 -mb-px relative z-10">
+      <div className="flex items-end justify-between gap-2 px-0 sm:px-3 -mb-px relative z-10">
         <div
-          className="flex items-end gap-1 overflow-x-auto pb-px"
+          className="flex items-end gap-1 overflow-x-auto no-scrollbar pb-px w-full md:w-auto"
           role="tablist"
           aria-label="Workbench mode"
         >
@@ -413,7 +413,7 @@ export function CommitStudio({
                   setDiffViewMode("raw");
                   runLiveDetection(input, tab.id);
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 rounded-t-xl border border-b-0 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap"
+                className="flex-1 md:flex-none justify-center inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-4 rounded-t-xl border border-b-0 text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0"
                 style={{
                   paddingTop: active ? "11px" : "8px",
                   paddingBottom: active ? "12px" : "8px",
@@ -424,7 +424,7 @@ export function CommitStudio({
                   borderTopColor: active ? tab.colorVar : "transparent",
                 }}
               >
-                <Icon className="w-3.5 h-3.5" style={{ color: active ? tab.colorVar : undefined }} />
+                <Icon className="w-3.5 h-3.5 shrink-0" style={{ color: active ? tab.colorVar : undefined }} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -469,7 +469,7 @@ export function CommitStudio({
 
       {/* Main Sculpted Drafting Desk */}
       <div
-        className="rounded-2xl rounded-tl-none border overflow-hidden"
+        className="rounded-b-2xl rounded-t-none md:rounded-tr-2xl border overflow-hidden"
         style={{
           borderColor: "var(--border-strong)",
           background: "var(--surface)",
@@ -479,7 +479,7 @@ export function CommitStudio({
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* LEFT: Clean Drafting Pad */}
           <div
-            className="lg:col-span-6 p-4 sm:p-6 flex flex-col gap-4 lg:border-r border-b lg:border-b-0"
+            className="lg:col-span-6 min-w-0 p-4 sm:p-6 flex flex-col gap-4 lg:border-r border-b lg:border-b-0"
             style={{ borderColor: "var(--border)" }}
           >
             {/* Unified Editor Frame (top micro-bar + textarea + bottom meta strip) */}
@@ -643,8 +643,8 @@ export function CommitStudio({
             {/* Clean Single-Row Controls */}
             {mode !== "changelog" ? (
               <div className="space-y-3">
-                <div className="grid grid-cols-12 gap-2">
-                  <div className="col-span-5">
+                <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_52px] gap-2">
+                  <div className="min-w-0">
                     <label className="block font-mono text-[10px] uppercase tracking-wider mb-1 px-0.5" style={{ color: "var(--fg-subtle)" }}>
                       Type
                     </label>
@@ -660,7 +660,7 @@ export function CommitStudio({
                           setType(val);
                         }
                       }}
-                      className="w-full px-2.5 py-2 rounded-xl font-mono text-xs border cursor-pointer"
+                      className="w-full px-2 sm:px-2.5 py-2.5 rounded-xl font-mono text-xs border cursor-pointer"
                       style={{
                         borderColor: "var(--border-strong)",
                         background: "var(--bg-recessed)",
@@ -676,7 +676,7 @@ export function CommitStudio({
                     </select>
                   </div>
 
-                  <div className="col-span-5">
+                  <div className="min-w-0">
                     <label className="block font-mono text-[10px] uppercase tracking-wider mb-1 px-0.5" style={{ color: "var(--fg-subtle)" }}>
                       Scope
                     </label>
@@ -689,7 +689,7 @@ export function CommitStudio({
                       }}
                       placeholder="auto"
                       list="etch-scopes"
-                      className="w-full px-3 py-2 rounded-xl font-mono text-xs border"
+                      className="w-full px-2.5 sm:px-3 py-2.5 rounded-xl font-mono text-xs border"
                       style={{
                         borderColor: "var(--border-strong)",
                         background: "var(--bg-recessed)",
@@ -703,8 +703,8 @@ export function CommitStudio({
                     </datalist>
                   </div>
 
-                  <div className="col-span-2">
-                    <label className="block font-mono text-[10px] uppercase tracking-wider mb-1 px-0.5" style={{ color: "var(--fg-subtle)" }}>
+                  <div className="min-w-0">
+                    <label className="block font-mono text-[10px] uppercase tracking-wider mb-1 px-0.5 text-center" style={{ color: "var(--fg-subtle)" }}>
                       Break
                     </label>
                     <button
@@ -714,7 +714,7 @@ export function CommitStudio({
                         setBreaking((b) => !b);
                       }}
                       title="Toggle breaking change (!)"
-                      className="w-full py-2 rounded-xl font-mono text-xs font-bold border cursor-pointer transition-all"
+                      className="w-full py-2.5 rounded-xl font-mono text-xs font-bold border cursor-pointer transition-all"
                       style={{
                         borderColor: breaking ? "var(--accent)" : "var(--border-strong)",
                         background: breaking ? "var(--accent-soft)" : "var(--bg-recessed)",
@@ -978,7 +978,7 @@ export function CommitStudio({
 
           {/* RIGHT: Elevated Printed Output Card */}
           <div
-            className="lg:col-span-6 p-4 sm:p-6 flex flex-col gap-4 min-h-[390px]"
+            className="lg:col-span-6 min-w-0 p-4 sm:p-6 flex flex-col gap-4 min-h-[340px] sm:min-h-[390px]"
             style={{ background: "var(--bg-desk)" }}
           >
             {!result ? (
@@ -1129,11 +1129,11 @@ export function CommitStudio({
                     {currentLint && <LintPanel report={currentLint} />}
 
                     {/* Crisp Copy Row */}
-                    <div className="grid grid-cols-2 sm:grid-cols-12 gap-2">
+                    <div className="grid grid-cols-3 sm:grid-cols-12 gap-2">
                       <button
                         type="button"
                         onClick={() => copyText(editedText, "raw", "Commit copied!")}
-                        className="btn-ink py-2.5 px-3 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer col-span-2 sm:col-span-5"
+                        className="btn-ink py-2.5 px-3 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer col-span-3 sm:col-span-5"
                       >
                         {copiedTarget === "raw" ? (
                           <>
@@ -1154,7 +1154,7 @@ export function CommitStudio({
                             "Copied Bash command!"
                           )
                         }
-                        className="py-2.5 px-2.5 rounded-xl font-mono text-[11px] border inline-flex items-center justify-center gap-1 cursor-pointer sm:col-span-3"
+                        className="py-2.5 px-2 rounded-xl font-mono text-[11px] border inline-flex items-center justify-center gap-1 cursor-pointer col-span-1 sm:col-span-3"
                         style={{
                           borderColor: "var(--border-strong)",
                           background: "var(--surface)",
@@ -1173,7 +1173,7 @@ export function CommitStudio({
                             "Copied PowerShell command!"
                           )
                         }
-                        className="py-2.5 px-2.5 rounded-xl font-mono text-[11px] border inline-flex items-center justify-center gap-1 cursor-pointer sm:col-span-2"
+                        className="py-2.5 px-2 rounded-xl font-mono text-[11px] border inline-flex items-center justify-center gap-1 cursor-pointer col-span-1 sm:col-span-2"
                         style={{
                           borderColor: "var(--border-strong)",
                           background: "var(--surface)",
@@ -1188,7 +1188,7 @@ export function CommitStudio({
                         onClick={() =>
                           copyText(formatAsPrBullet(editedText), "bullet", "Copied PR bullet!")
                         }
-                        className="py-2.5 px-2.5 rounded-xl font-mono text-[11px] border inline-flex items-center justify-center gap-1 cursor-pointer col-span-2 sm:col-span-2"
+                        className="py-2.5 px-2 rounded-xl font-mono text-[11px] border inline-flex items-center justify-center gap-1 cursor-pointer col-span-1 sm:col-span-2"
                         title="Copy as Markdown bullet"
                         style={{
                           borderColor: "var(--border-strong)",
