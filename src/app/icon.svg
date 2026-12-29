@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none">
+  <style>
+    .plate { fill: #fff8e7; stroke: #1f1a15; }
+    .ink { stroke: #1f1a15; }
+    .ring-fill { fill: #fff8e7; }
+    .shadow { fill: #d84f28; fill-opacity: 0.3; }
+    .spark { fill: #d84f28; }
+    .core { fill: #f5b841; }
+    @media (prefers-color-scheme: dark) {
+      .plate { fill: #1e2536; stroke: #5a6988; }
+      .ink { stroke: #f4efe6; }
+      .ring-fill { fill: #1e2536; }
+      .shadow { fill: #f06b43; fill-opacity: 0.34; }
+      .spark { fill: #f06b43; }
+      .core { fill: #f5b841; }
+    }
+  </style>
+  <!-- Offset physical drop-plate shadow -->
+  <path
+    class="shadow"
+    d="M7 8.5C7 7.67 7.67 7 8.5 7H27L34 14V32.5C34 33.33 33.33 34 32.5 34H8.5C7.67 34 7 33.33 7 32.5V8.5Z"
+  />
+  <!-- Main chamfered stamp plate -->
+  <path
+    class="plate"
+    d="M4.5 6C4.5 5.17 5.17 4.5 6 4.5H24.5L31.5 11.5V30C31.5 30.83 30.83 31.5 30 31.5H6C5.17 31.5 4.5 30.83 4.5 30V6Z"
+    stroke-width="2"
+  />
+  <!-- Folded corner notch -->
+  <path
+    class="plate"
+    d="M24.5 4.5V11.5H31.5"
+    stroke-width="1.6"
+    stroke-linejoin="round"
+  />
+  <!-- Etched diagonal stroke -->
+  <path
+    class="ink"
+    d="M11.5 24L22.5 13"
+    stroke-width="2.8"
+    stroke-linecap="round"
+  />
+  <!-- Baseline tick -->
+  <path
+    class="ink"
+    d="M16 24.5H24.5"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-opacity="0.45"
+  />
+  <!-- Origin ring node -->
+  <circle
+    class="ring-fill ink"
+    cx="11.2"
+    cy="24.2"
+    r="3"
+    stroke-width="2.1"
+  />
+  <!-- Warm vermilion commit spark -->
+  <circle class="spark" cx="23.4" cy="12.2" r="3.6" />
+  <circle class="core" cx="23.4" cy="12.2" r="1.25" />
+</svg>

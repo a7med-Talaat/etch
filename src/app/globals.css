@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root {
+  /* Midnight Workshop (Lamp Dimmed / Dark Mode) */
+  --bg: #0f131c;
+  --bg-desk: #141925;
+  --surface: #19202e;
+  --bg-sheet: #19202e;
+  --bg-recessed: #0c1018;
+  --border: #283145;
+  --border-strong: #394560;
+  --fg: #f4efe6;
+  --fg-muted: #a8b0c2;
+  --fg-subtle: #6f7a93;
+  --accent: #f06b43;
+  --accent-hover: #f77f59;
+  --accent-soft: rgba(240, 107, 67, 0.14);
+  --brass: #f5b841;
+  --brass-soft: rgba(245, 184, 65, 0.14);
+  --teal: #5db896;
+  --good: #5db896;
+  --good-soft: rgba(93, 184, 150, 0.13);
+  --warn: #f5b841;
+  --warn-soft: rgba(245, 184, 65, 0.13);
+  --bad: #e86b6b;
+  --bad-soft: rgba(232, 107, 107, 0.13);
+  --note-bg: #222938;
+  --note-bg-2: #1f2a2a;
+  --note-bg-3: #2a2420;
+  --tape: rgba(245, 224, 179, 0.18);
+  --desk-shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.65);
+  --card-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.55);
+  --logo-plate: #1e2536;
+  --logo-stroke: #495775;
+  --logo-ink: #f4efe6;
+  --diff-add-bg: rgba(93, 184, 150, 0.13);
+  --diff-add-fg: #8ee0be;
+  --diff-del-bg: rgba(232, 107, 107, 0.14);
+  --diff-del-fg: #f79d9d;
+  --tab-1: #f06b43;
+  --tab-2: #5db896;
+  --tab-3: #f5b841;
+  --tab-4: #7ca7e6;
+}
+
+[data-theme="light"] {
+  /* Sunlit Studio (Lamp ON / Light Mode) */
+  --bg: #faf5ec;
+  --bg-desk: #f3ece0;
+  --surface: #fffdf8;
+  --bg-sheet: #fffdf8;
+  --bg-recessed: #efe7d8;
+  --border: #ddd3c2;
+  --border-strong: #c6b9a3;
+  --fg: #1f1a15;
+  --fg-muted: #5a5044;
+  --fg-subtle: #8b7e6e;
+  --accent: #d84f28;
+  --accent-hover: #bf411d;
+  --accent-soft: rgba(216, 79, 40, 0.1);
+  --brass: #c48414;
+  --brass-soft: rgba(217, 155, 38, 0.14);
+  --teal: #1d6e60;
+  --good: #1f7354;
+  --good-soft: rgba(31, 115, 84, 0.1);
+  --warn: #b07312;
+  --warn-soft: rgba(217, 155, 38, 0.14);
+  --bad: #b83b3b;
+  --bad-soft: rgba(184, 59, 59, 0.1);
+  --note-bg: #fff4c9;
+  --note-bg-2: #dff0e6;
+  --note-bg-3: #fce6dc;
+  --tape: rgba(255, 248, 224, 0.72);
+  --desk-shadow: 0 22px 44px -22px rgba(68, 48, 20, 0.18);
+  --card-shadow: 0 10px 26px -14px rgba(68, 48, 20, 0.16);
+  --logo-plate: #fff8e7;
+  --logo-stroke: #1f1a15;
+  --logo-ink: #1f1a15;
+  --diff-add-bg: rgba(31, 115, 84, 0.1);
+  --diff-add-fg: #16543d;
+  --diff-del-bg: rgba(184, 59, 59, 0.1);
+  --diff-del-fg: #8c2828;
+  --tab-1: #d84f28;
+  --tab-2: #1d6e60;
+  --tab-3: #c48414;
+  --tab-4: #3662a6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 380ms ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Subtle drafting-grid desk mat texture */
+.desk-mat {
+  background-image:
+    linear-gradient(to right, rgba(128, 128, 128, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 128, 128, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Tactile masking tape piece pinned above sticky cards */
+.tape-strip {
+  background: var(--tape);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Stamp button — crisp press feel */
+.btn-stamp {
+  background: var(--accent);
+  color: #fffcf7;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+  transition: transform 110ms ease, box-shadow 110ms ease, background-color 150ms ease;
+}
+
+.btn-stamp:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.24);
+}
+
+.btn-stamp:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+}
+
+.btn-ink {
+  background: var(--fg);
+  color: var(--bg);
+  transition: opacity 140ms ease, transform 110ms ease;
+}
+
+.btn-ink:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-ink:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+::selection {
+  background: var(--accent);
+  color: #fffdf7;
+}
+
+/* Custom warm scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Smooth circular View Transition ripple for light/dark toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
+}
