@@ -20,10 +20,39 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_URL = "https://etchdesk.vercel.app";
+const SITE_TITLE = "etch — the late-night commit workbench";
+const SITE_DESCRIPTION =
+  "Turn messy diffs into commits worth reading. Conventional Commits, Visual Diffs, PR Notes & Changelogs — local-first, zero API key required, built as a skill for any AI agent.";
+
 export const metadata: Metadata = {
-  title: "etch — the late-night commit workbench",
-  description:
-    "Pull the lamp, paste a diff, and craft crisp Conventional Commits, PR descriptions, and release changelogs on a warm, local-first studio desk.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "etch",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "etch — Turn messy diffs into commits worth reading",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function RootLayout({
@@ -38,9 +67,7 @@ export default function RootLayout({
       className={`${bricolage.variable} ${jakarta.variable} ${jetbrains.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen antialiased">
-        {children}
-      </body>
+      <body className="min-h-screen antialiased">{children}</body>
     </html>
   );
 }

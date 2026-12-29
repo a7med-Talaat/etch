@@ -8,13 +8,12 @@
 
 A free, local-first commit workbench and AI agent skill — no signup, no API key required.
 
+[![Live Site](https://img.shields.io/badge/live-etchdesk.vercel.app-d84f28.svg)](https://etchdesk.vercel.app/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f06b43.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-5db896.svg)](./CONTRIBUTING.md)
 [![Issues](https://img.shields.io/github/issues/a7med-Talaat/etch?color=f5b841)](https://github.com/a7med-Talaat/etch/issues)
 
-[What is etch?](#what-is-etch) · [What it makes](#what-it-makes) · [How to use it](#how-to-use-it) · [Contributing](#contributing)
-
-<!-- Replace with live link once ready: **[Live Demo](https://your-url.vercel.app)** -->
+**[Live Site](https://etchdesk.vercel.app/)** · [What is etch?](#what-is-etch) · [What it makes](#what-it-makes) · [How to use it](#how-to-use-it) · [Contributing](#contributing)
 
 </div>
 
@@ -58,7 +57,7 @@ Seal   ▸ 100 / 100 · A+  ✓ imperative  ✓ scope  ✓ margin  ✓ no traili
 
 ### In the browser
 
-1. Open **etch** in your browser.
+1. Open **[etchdesk.vercel.app](https://etchdesk.vercel.app/)** in your browser.
 2. Pick a tab at the top of the desk:
    - **Describe** — Write what you changed in plain English.
    - **Git Diff** — Paste `git diff --staged` (toggle **Visual Diff** to inspect files and scopes).
@@ -82,7 +81,7 @@ Point Cursor, Claude Code, Codex, Antigravity, Windsurf, ChatGPT, or any custom 
 | `/api/mcp` | JSON-RPC 2.0 MCP endpoint (`etch_generate`, `etch_lint`, `etch_parse_diff`) |
 
 ```text
-Read <live-site-url>/llms.txt and use etch's API to turn my
+Read https://etchdesk.vercel.app/llms.txt and use etch's API to turn my
 staged git diff into a Conventional Commit message.
 ```
 
